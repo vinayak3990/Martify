@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Martify - Cart</title>
+    <link rel="stylesheet" href="../css/cart.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/popup.css">
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <a href="home.html">Martify<span>.</span></a>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="/frontend/home.html">home</a></li>
+                <li><a href="shop.html">shop</a></li>
+                <li><a href="wishlist.html">wishlist</a></li>
+                <li><a href="cart.html" class="active">cart</a></li>
+                <li><a href="contact.html">contact</a></li>
+            </ul>
+
+            <div class="nav-icons">
+                <a href="profile.html"><i class="fas fa-user"></i></a>
+                <a href="wishlist.html"><i class="fas fa-heart"></i><span></span></a>
+                <a href="cart.html"><i class="fas fa-cart-shopping"></i><span></span></a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="cart-hero">
+        <h1>My Cart 🛒</h1>
+        <p>Review your selected products and place your order.</p>
+    </section>
+
+    <section class="cart-section">
+        <h2>Cart Products</h2>
+
+        <div class="cart-grid" id="cartContainer">
+            <!-- Dynamic cart cards will come here -->
+        </div>
+
+        <div class="cart-summary" id="cartSummary">
+            <h3>Grand Total: <span id="grandTotal">₹0</span></h3>
+            <button class="buy-btn" onclick="buyNow()">Buy Now</button>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-box">
+                <h3>Martify</h3>
+                <p>Your smart grocery shopping partner for fresh and daily essentials.</p>
+            </div>
+
+            <div class="footer-box">
+                <h3>Quick Links</h3>
+                <a href="/frontend/home.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="wishlist.html">Wishlist</a>
+                <a href="cart.html">Cart</a>
+            </div>
+
+            <div class="footer-box">
+                <h3>Contact</h3>
+                <p>Email: martify@gmail.com</p>
+                <p>Phone: +91 8010153990</p>
+                <p>Location: Kolhapur, India</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 Martify. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../../js/cart.js"></script>
+    <script src="../../js/popup.js"></script>
+</body>
+</html>

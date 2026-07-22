@@ -1,0 +1,119 @@
+.product-section {
+    margin-top: 25px;
+    background: #fff;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.section-header h2 {
+    font-size: 24px;
+    color: #222;
+    font-weight: 700;
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 950px;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+thead {
+    background: #22c55e;
+    color: white;
+}
+
+thead th {
+    padding: 14px 16px;
+    text-align: left;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+tbody tr {
+    border-bottom: 1px solid #eee;
+    transition: 0.3s;
+}
+
+tbody tr:hover {
+    background: #f9fdf9;
+}
+
+tbody td {
+    padding: 14px 16px;
+    font-size: 14px;
+    color: #333;
+    vertical-align: middle;
+}
+
+.message-cell {
+    max-width: 320px;
+    white-space: normal;
+    line-height: 1.5;
+}
+
+.rating-badge {
+    display: inline-block;
+    background: #fef3c7;
+    color: #92400e;
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.delete-btn {
+    border: none;
+    padding: 8px 14px;
+    margin: 2px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.3s ease;
+    background: #ef4444;
+    color: white;
+}
+
+.delete-btn:hover {
+    background: #dc2626;
+}
+
+.no-feedback {
+    text-align: center;
+    padding: 20px;
+    font-weight: 600;
+    color: #666;
+}
+
+@media (max-width: 768px) {
+    .product-section {
+        padding: 15px;
+    }
+
+    thead th,
+    tbody td {
+        padding: 12px 10px;
+        font-size: 13px;
+    }
+
+    .delete-btn {
+        padding: 7px 10px;
+        font-size: 12px;
+    }
+}

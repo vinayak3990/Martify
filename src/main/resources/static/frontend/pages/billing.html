@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Billing - Martify</title>
+    <link rel="stylesheet" href="../css/billing.css">
+    <link rel="stylesheet" href="../css/popup.css">
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body>
+
+    <div class="bg-shape shape1"></div>
+    <div class="bg-shape shape2"></div>
+    <div class="bg-shape shape3"></div>
+    <div class="bg-shape shape4"></div>
+
+    <a href="cart.html" class="back-btn">
+        <span>⬅</span> Back
+    </a>
+
+    <div class="container">
+        <div class="form-box">
+            <div class="top-badge">Secure Checkout 🌿</div>
+
+            <h2>MARTIFY BILLING</h2>
+            <p class="subtitle">Complete your order details and place your fresh grocery order easily.</p>
+
+            <form id="billingForm">
+                <div class="input-group">
+                    <label for="userName">User Name</label>
+                    <input type="text" id="userName" readonly>
+                </div>
+
+                <div class="input-group">
+                    <label for="userEmail">User Email</label>
+                    <input type="email" id="userEmail" readonly>
+                </div>
+
+                <div class="input-group">
+                    <label for="userAddress">Delivery Address</label>
+                    <textarea id="userAddress" rows="4" placeholder="Enter your full delivery address" required></textarea>
+                </div>
+
+                <div class="input-group">
+                    <label>Ordered Products</label>
+                    <div id="productList" class="product-list"></div>
+                </div>
+
+                <div class="input-group">
+                    <label for="totalAmount">Total Amount</label>
+                    <input type="text" id="totalAmount" readonly>
+                </div>
+
+                <div class="input-group">
+                    <label for="paymentMethod">Payment Method</label>
+                    <select id="paymentMethod" required>
+                        <option value="">Select Payment Method</option>
+                        <option value="COD">Cash on Delivery</option>
+                        <option value="UPI">UPI / Razorpay</option>
+                    </select>
+                </div>
+
+                <button type="submit" id="placeOrderBtn">Place Order</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="../../js/billing.js"></script>
+    <script src="../../js/popup.js"></script>
+</body>
+</html>

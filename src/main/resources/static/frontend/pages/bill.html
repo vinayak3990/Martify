@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Martify Invoice</title>
+    <link rel="stylesheet" href="../css/bill.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/popup.css">
+</head>
+<body>
+
+    <div class="invoice-wrapper">
+        <div class="invoice-box">
+
+            <div class="invoice-header">
+                <div class="brand-block">
+                    <h1>Martify</h1>
+                    <p>Your Smart Grocery Shopping Partner</p>
+                </div>
+
+                <div class="invoice-title">
+                    <h2>INVOICE</h2>
+                    <p id="invoiceDate">-</p>
+                </div>
+            </div>
+
+            <div class="top-info">
+                <div class="info-card">
+                   <h3>Customer Details</h3>
+                    <p><strong>Name:</strong> <span id="userName">-</span></p>
+                    <p><strong>Email:</strong> <span id="userEmail">-</span></p>
+                    <p><strong>Address:</strong> <span id="userAddress">-</span></p>
+                </div>
+
+                <div class="info-card">
+                    <h3>Order Details</h3>
+                    <p><strong>Order ID:</strong> <span id="orderId">-</span></p>
+                    <p><strong>Payment Method:</strong> <span id="paymentMethod">-</span></p>
+                    <p><strong>Payment ID:</strong> <span id="paymentId">-</span></p>
+                    <p><strong>Status:</strong> <span id="paymentStatus" class="status-badge">-</span></p>
+                </div>
+            </div>
+
+            <div class="table-section">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Product Name</th>
+                            <th>Quantity</th>
+                            <th>Price</th>
+                            <th>Subtotal</th>
+                        </tr>
+                    </thead>
+                    <tbody id="billTableBody">
+                        <tr>
+                            <td colspan="5">Loading invoice...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="bill-summary">
+                <div class="summary-box">
+                    <p><span>Total Items:</span> <strong id="totalItems">0</strong></p>
+                    <p class="grand-total"><span>Grand Total:</span> <strong id="grandTotal">₹0</strong></p>
+                </div>
+            </div>
+
+            <div class="invoice-footer">
+                <p>Thank you for shopping with <strong>Martify</strong> 💚</p>
+                <p>This is a computer-generated invoice.</p>
+            </div>
+
+            <div class="invoice-actions">
+                <button onclick="window.print()">🖨 Print Bill</button>
+                <button onclick="window.location.href='../home.html'">🏠 Back Home</button>
+            </div>
+
+        </div>
+    </div>
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const trackingOrder = localStorage.getItem("trackingOrder");
+
+        if (trackingOrder) {
+            showTrackPopup();
+        }
+    });
+
+    function showTrackPopup() {
+        const popup = document.createElement("div");
+        popup.id = "trackOrderPopup";
+        popup.innerHTML = `
+            <div style="
+                position: fixed;
+                inset: 0;
+                background: rgba(0,0,0,0.55);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                z-index: 9999;
+            ">
+                <div style="
+                    background: white;
+                    padding: 30px;
+                    border-radius: 20px;
+                    text-align: center;
+                    width: 360px;
+                    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+                    animation: popupScale 0.3s ease;
+                ">
+                    <h2 style="color:#065f46; margin-bottom:10px;">Track your order</h2>
+                    <p style="margin-bottom:20px; color:#4b5563; line-height:1.6;">
+                        Your invoice is ready and your order has been placed successfully.
+                    </p>
+
+                    <div style="display:flex; gap:10px; justify-content:center;">
+                        <button onclick="window.location.href='orders.html'" style="
+                            border:none;
+                            background:#10b981;
+                            color:white;
+                            padding:12px 24px;
+                            border-radius:10px;
+                            font-weight:700;
+                            cursor:pointer;
+                        ">Track</button>
+
+                        <button onclick="closeTrackPopup()" style="
+                            border:none;
+                            background:#e5e7eb;
+                            color:#111827;
+                            padding:12px 24px;
+                            border-radius:10px;
+                            font-weight:700;
+                            cursor:pointer;
+                        ">Later</button>
+                    </div>
+                </div>
+            </div>
+        `;
+        document.body.appendChild(popup);
+    }
+
+    function closeTrackPopup() {
+        const popup = document.getElementById("trackOrderPopup");
+        if (popup) {
+            popup.remove();
+        }
+    }
+</script>
+
+    <script src="../../js/bill.js"></script>
+    <script src="../../js/popup.js"></script>
+</body>
+</html>

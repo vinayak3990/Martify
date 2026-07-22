@@ -1,0 +1,285 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #eef7f0, #f8fbf8);
+    padding: 30px;
+    color: #222;
+}
+
+.invoice-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.invoice-box {
+    width: 950px;
+    max-width: 100%;
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.10);
+    padding: 35px;
+    border: 1px solid #e8ecef;
+}
+
+.invoice-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #e9f1eb;
+    padding-bottom: 20px;
+    margin-bottom: 25px;
+}
+
+.brand-block h1 {
+    font-size: 34px;
+    color: #2e7d32;
+    margin-bottom: 6px;
+}
+
+.brand-block p {
+    color: #666;
+    font-size: 14px;
+}
+
+.invoice-title {
+    text-align: right;
+}
+
+.invoice-title h2 {
+    font-size: 30px;
+    color: #1f2937;
+    letter-spacing: 1px;
+}
+
+.invoice-title p {
+    font-size: 14px;
+    color: #666;
+    margin-top: 6px;
+}
+
+.top-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.info-card {
+    background: #f8fbf8;
+    border: 1px solid #e6efe8;
+    border-radius: 14px;
+    padding: 18px 20px;
+}
+
+.info-card h3 {
+    color: #2e7d32;
+    margin-bottom: 12px;
+    font-size: 18px;
+}
+
+.info-card p {
+    margin-bottom: 8px;
+    font-size: 15px;
+    color: #333;
+    word-break: break-word;
+}
+
+.table-section {
+    margin-top: 10px;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+thead {
+    background: #2e7d32;
+    color: #fff;
+}
+
+thead th {
+    padding: 14px 12px;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+}
+
+tbody tr {
+    border-bottom: 1px solid #edf1ee;
+}
+
+tbody tr:nth-child(even) {
+    background: #fafcfa;
+}
+
+tbody td {
+    padding: 14px 12px;
+    font-size: 14px;
+    text-align: center;
+    color: #333;
+}
+
+.bill-summary {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 24px;
+}
+
+.summary-box {
+    width: 320px;
+    background: #f8fbf8;
+    border: 1px solid #e6efe8;
+    border-radius: 14px;
+    padding: 18px 20px;
+}
+
+.summary-box p {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    font-size: 15px;
+}
+
+.summary-box .grand-total {
+    font-size: 20px;
+    color: #2e7d32;
+    border-top: 1px solid #dce8de;
+    padding-top: 12px;
+    margin-top: 8px;
+}
+
+.status-badge {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-block;
+}
+
+.status-completed {
+    background: #dff5e4;
+    color: #15803d;
+}
+
+.status-pending {
+    background: #ffe7e7;
+    color: #c62828;
+}
+
+.invoice-footer {
+    text-align: center;
+    margin-top: 30px;
+    color: #666;
+    font-size: 14px;
+    border-top: 1px dashed #d9e3db;
+    padding-top: 18px;
+}
+
+.invoice-actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.invoice-actions button {
+    border: none;
+    background: #2e7d32;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.invoice-actions button:hover {
+    background: #256728;
+    transform: translateY(-1px);
+}
+
+.invoice-actions button:last-child {
+    background: #1f2937;
+}
+
+.invoice-actions button:last-child:hover {
+    background: #111827;
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 15px;
+    }
+
+    .invoice-box {
+        padding: 20px;
+    }
+
+    .invoice-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .invoice-title {
+        text-align: left;
+    }
+
+    .top-info {
+        grid-template-columns: 1fr;
+    }
+
+    thead th,
+    tbody td {
+        font-size: 12px;
+        padding: 10px 6px;
+    }
+
+    .summary-box {
+        width: 100%;
+    }
+
+    .invoice-actions {
+        flex-direction: column;
+    }
+}
+
+@media print {
+    body {
+        background: white;
+        padding: 0;
+    }
+
+    .invoice-box {
+        box-shadow: none;
+        border: none;
+        width: 100%;
+        border-radius: 0;
+        padding: 10px;
+    }
+
+    .invoice-actions {
+        display: none;
+    }
+}
+@keyframes popupScale {
+    from {
+        transform: scale(0.85);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}

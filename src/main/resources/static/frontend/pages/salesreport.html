@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Sales Report - Martify</title>
+    <link rel="stylesheet" href="../css/salesreport.css">
+</head>
+<body>
+
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <div class="page-wrapper">
+
+        <!-- Back Button -->
+        <a href="admin-panel.html" class="back-btn">⬅ Back to Dashboard</a>
+
+        <!-- Header -->
+        <div class="page-header">
+            <h1>📊 Sales Report Dashboard</h1>
+            <p>Track your Martify weekly and monthly sales with live analytics</p>
+        </div>
+
+        <!-- Toggle Buttons -->
+        <div class="report-buttons">
+            <button id="weeklyBtn" class="active-btn" onclick="loadWeeklyReport()">Weekly</button>
+            <button id="monthlyBtn" onclick="loadMonthlyReport()">Monthly</button>
+        </div>
+
+        <!-- Report Card -->
+        <div class="report-container" id="reportCard">
+            <div class="report-glow"></div>
+
+            <h2 id="reportTitle">Weekly Sales Report</h2>
+
+            <div class="report-grid">
+                <div class="report-box">
+                    <h3>Total Orders</h3>
+                    <p id="totalOrders">0</p>
+                </div>
+
+                <div class="report-box">
+                    <h3>Total Sales</h3>
+                    <p id="totalSales">₹0</p>
+                </div>
+            </div>
+
+            <div class="report-type-box">
+                <span>Current Report:</span>
+                <strong id="reportType">WEEKLY</strong>
+            </div>
+        </div>
+
+        <!-- Loader -->
+        <div class="loader-box" id="loader" style="display: none;">
+            <div class="loader"></div>
+            <p>Loading report...</p>
+        </div>
+
+    </div>
+
+    <script>
+    const API_BASE = "http://localhost:8080/api/reports";
+
+    async function loadWeeklyReport() {
+        setActiveButton("weekly");
+        await fetchReport(`${API_BASE}/weekly`, "Weekly Sales Report");
+    }
+
+    async function loadMonthlyReport() {
+        setActiveButton("monthly");
+        await fetchReport(`${API_BASE}/monthly`, "Monthly Sales Report");
+    }
+
+    function setActiveButton(type) {
+        const weeklyBtn = document.getElementById("weeklyBtn");
+        const monthlyBtn = document.getElementById("monthlyBtn");
+
+        weeklyBtn.classList.remove("active-btn");
+        monthlyBtn.classList.remove("active-btn");
+
+        if (type === "weekly") {
+            weeklyBtn.classList.add("active-btn");
+        } else {
+            monthlyBtn.classList.add("active-btn");
+        }
+    }
+
+    async function fetchReport(url, title) {
+        const loader = document.getElementById("loader");
+        const reportCard = document.getElementById("reportCard");
+
+        loader.style.display = "flex";
+        reportCard.style.opacity = "0.3";
+
+        try {
+            const response = await fetch(url);
+
+            if (!response.ok) {
+                throw new Error("Failed to fetch report");
+            }
+
+            const data = await response.json();
+            console.log("Report Data:", data);
+
+            document.getElementById("reportTitle").innerText = title;
+            document.getElementById("totalOrders").innerText = data.totalOrders ?? 0;
+            document.getElementById("totalSales").innerText = "₹" + (data.totalRevenue ?? 0);
+            document.getElementById("reportType").innerText =
+                title.includes("Weekly") ? "WEEKLY" : "MONTHLY";
+
+            reportCard.classList.remove("animate-card");
+            void reportCard.offsetWidth;
+            reportCard.classList.add("animate-card");
+
+        } catch (error) {
+            showPopup("Error", "Error loading report: " + error.message, "error");
+        } finally {
+            loader.style.display = "none";
+            reportCard.style.opacity = "1";
+        }
+    }
+
+    window.onload = loadWeeklyReport;
+
+    function showPopup(title, message, type = "error") {
+        const popup = document.getElementById("customPopup");
+        const icon = document.getElementById("popupIcon");
+
+        document.getElementById("popupTitle").innerText = title;
+        document.getElementById("popupMessage").innerText = message;
+
+        if (type === "success") {
+            icon.innerText = "✅";
+        } else if (type === "warning") {
+            icon.innerText = "⚠️";
+        } else {
+            icon.innerText = "❌";
+        }
+
+        popup.style.display = "flex";
+    }
+
+    function closePopup() {
+        document.getElementById("customPopup").style.display = "none";
+    }
+</script>
+<!-- Custom Popup -->
+<div id="customPopup" class="popup-overlay">
+    <div class="popup-box">
+        <div class="popup-icon" id="popupIcon">❌</div>
+        <h3 id="popupTitle">Error</h3>
+        <p id="popupMessage">Something went wrong</p>
+        <button onclick="closePopup()">OK</button>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Martify - Wishlist</title>
+    <link rel="stylesheet" href="../css/wishlist.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/popup.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <a href="home.html">Martify<span>.</span></a>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="/frontend/home.html">home</a></li>
+                <li><a href="shop.html">shop</a></li>
+                <li><a href="wishlist.html" class="active">wishlist</a></li>
+                <li><a href="cart.html">cart</a></li>
+                <li><a href="innerabout.html">contact</a></li>
+            </ul>
+
+            <div class="nav-icons">
+                <a href="profile.html"><i class="fas fa-user"></i></a>
+                <a href="wishlist.html"><i class="fas fa-heart"></i><span></span></a>
+                <a href="cart.html"><i class="fas fa-cart-shopping"></i><span></span></a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="wishlist-hero">
+        <h1>My Wishlist ❤️</h1>
+        <p>Save your favorite products here and move them to cart anytime.</p>
+    </section>
+
+    <!-- Wishlist Section -->
+    <section class="wishlist-section">
+    <h2>Saved Products</h2>
+
+    <div class="wishlist-grid" id="wishlistContainer">
+        <!-- Dynamic wishlist cards will come here -->
+    </div>
+</section>
+    <!-- Empty State -->
+    <section class="empty-state" style="display: none;">
+        <i class="fa-regular fa-heart"></i>
+        <h3>Your wishlist is empty</h3>
+        <p>Add products from shop page to see them here.</p>
+        <a href="shop.html" class="shop-btn">Go to Shop</a>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-box">
+                <h3>Martify</h3>
+                <p>Your smart grocery shopping partner for fresh and daily essentials.</p>
+            </div>
+
+            <div class="footer-box">
+                <h3>Quick Links</h3>
+                <a href="/frontend/home.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="wishlist.html">Wishlist</a>
+                <a href="cart.html">Cart</a>
+            </div>
+
+            <div class="footer-box">
+                <h3>Contact</h3>
+                <p>Email: martify@gmail.com</p>
+                <p>Phone: +91 9876543210</p>
+                <p>Location: Kolhapur, India</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 Martify. All Rights Reserved.</p>
+        </div>
+    </footer>
+<script src="../../js/wishlist.js"></script>
+<script src="../../js/popup.js"></script>
+</body>
+</html>

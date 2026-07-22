@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Martify - Shop</title>
+
+    <link rel="stylesheet" href="../css/shop.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/popup.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <a href="home.html">Martify<span>.</span></a>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="/frontend/home.html">home</a></li>
+                <li><a href="shop.html" class="active">shop</a></li>
+                <li><a href="cart.html">orders</a></li>
+                <li><a href="innerabout.html">about</a></li>
+            </ul>
+
+           <div class="nav-icons">
+    <a href="profile.html"><i class="fas fa-user"></i></a>
+    <a href="#"><i class="fas fa-search"></i></a>
+
+    <a href="wishlist.html" class="icon-badge">
+        <i class="fas fa-heart"></i>
+        <span id="wishlistCount">0</span>
+    </a>
+
+    <a href="cart.html" class="icon-badge">
+        <i class="fas fa-cart-shopping"></i>
+        <span id="cartCount">0</span>
+    </a>
+</div>
+        </nav>
+    </header>
+
+    <!-- Shop Hero -->
+    <section class="shop-hero">
+        <h1>Enjoy Your Shopping!</h1>
+        <p>Fresh groceries, daily essentials, and tasty snacks all in one place.</p>
+    </section>
+
+    <!-- Search + Category Filter -->
+    <!-- Search + Category Filter -->
+<section class="search-section">
+    <div class="search-box">
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search products..."
+            onkeyup="handleSearch()"
+        >
+
+        <select id="categoryFilter" onchange="handleSearch()">
+            <option value="All">All Categories</option>
+            <option value="Fruits & Veggies">Fruits & Veggies</option>
+            <option value="Grains">Grains</option>
+            <option value="Oils">Oils</option>
+            <option value="Snacks">Snacks</option>
+            <option value="Cold Drinks">Cold Drinks</option>
+            <option value="Dairy Products">Dairy Products</option>
+            <option value="Spices">Spices</option>
+            <option value="Bakery">Bakery</option>
+            <option value="Sweets">Sweets</option>
+            <option value="Frozen Foods">Frozen Foods</option>
+            <option value="Personal Care">Personal Care</option>
+            <option value="Household">Household</option>
+        </select>
+
+        <button type="button" id="searchBtn" onclick="handleSearch()">Search</button>
+    </div>
+</section>
+
+    <!-- Product Cards -->
+    <section class="products-section">
+        <h2>Latest Products</h2>
+        <div class="products-grid" id="productsContainer">
+            <!-- Dynamic cards will come here -->
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-box">
+                <h3>Martify</h3>
+                <p>Your smart grocery shopping partner for fresh and daily essentials.</p>
+            </div>
+
+            <div class="footer-box">
+                <h3>Quick Links</h3>
+                <a href="/frontend/home.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="cart.html">Orders</a>
+                <a href="innerabout.html">Contact</a>
+            </div>
+
+            <div class="footer-box">
+                <h3>Contact</h3>
+                <p>Email: martify@gmail.com</p>
+                <p>Phone: +91 8010153990</p>
+                <p>Location: Kolhapur, India</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 Martify. All Rights Reserved.</p>
+        </div>
+    </footer>
+  <script src="../../js/popup.js"></script>
+    <script src="../../js/products.js"></script>
+  
+</body>
+</html>

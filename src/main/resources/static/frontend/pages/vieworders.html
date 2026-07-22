@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Orders - Martify Admin</title>
+
+    <!-- Global Admin CSS -->
+    <link rel="stylesheet" href="../css/admin-panel.css">
+
+    <!-- View Orders Page CSS -->
+    <link rel="stylesheet" href="../css/vieworders.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/popup.css">
+</head>
+<body>
+
+<div class="admin-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">
+            <h2>Martify<span>.</span></h2>
+            <p>Admin Panel</p>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="admin-panel.html"><i class="fa-solid fa-house"></i> Dashboard</a></li>
+            <li><a href="addproduct.html"><i class="fa-solid fa-box"></i> Add Product</a></li>
+            <li><a href="viewproduct.html"><i class="fa-solid fa-table-list"></i> View Products</a></li>
+            <li class="active"><a href="vieworders.html"><i class="fa-solid fa-cart-shopping"></i> Orders</a></li>
+            <li><a href="viewuser.html"><i class="fa-solid fa-users"></i> Users</a></li>
+            <li><a href="viewfeedback.html"><i class="fa-solid fa-comment"></i> Feedback</a></li>
+            <li><a href="viewcontact.html"><i class="fa-solid fa-envelope"></i> Contact Messages</a></li>
+            <li><a href="../landingpage.html"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+        </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Top Header -->
+        <header class="topbar">
+            <div>
+                <h1>View Orders</h1>
+                <p>Manage all customer orders placed on Martify 🧾</p>
+            </div>
+            <div class="admin-info">
+                <i class="fa-solid fa-user-shield"></i>
+                <span>Admin</span>
+            </div>
+        </header>
+
+        <!-- Orders Table Section -->
+        <section class="orders-section">
+            <div class="section-header">
+                <h2>All Orders</h2>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>User Name</th>
+                            <th>Email</th>
+                            <th>Products</th>
+                            <th>Total</th>
+                            <th>Payment</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ordersTableBody">
+                        <!-- Orders from backend will appear here -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script src="../../js/vieworders.js"></script>
+<script src="../../js/popup.js"></script>
+</body>
+</html>

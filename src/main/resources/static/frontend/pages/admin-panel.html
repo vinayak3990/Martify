@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Martify Admin Panel</title>
+    <link rel="stylesheet" href="../css/admin-panel.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/popup.css">
+</head>
+<body>
+
+<div class="admin-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">
+            <h2>Martify<span>.</span></h2>
+            <p>Admin Panel</p>
+        </div>
+
+        <ul class="nav-links">
+            <li class="active"><a href="admin-panel.html"><i class="fa-solid fa-house"></i> Dashboard</a></li>
+            <li><a href="addproduct.html"><i class="fa-solid fa-box"></i> Add Product</a></li>
+            <li><a href="viewproduct.html"><i class="fa-solid fa-table-list"></i> View Products</a></li>
+            <li><a href="vieworders.html"><i class="fa-solid fa-cart-shopping"></i> Orders</a></li>
+            <li><a href="viewuser.html"><i class="fa-solid fa-users"></i> Users</a></li>
+            <li><a href="viewfeedback.html"><i class="fa-solid fa-comment"></i> Feedback</a></li>
+            <li><a href="viewcontact.html"><i class="fa-solid fa-envelope"></i> Contact Messages</a></li>
+            <li><a href="../landingpage.html"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+        </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <header class="topbar">
+            <div>
+                <h1>Dashboard</h1>
+                <p>Welcome back, Admin 👋</p>
+            </div>
+            <div class="admin-info">
+                <i class="fa-solid fa-user-shield"></i>
+                <span>Admin</span>
+            </div>
+        </header>
+
+        <!-- Dashboard Cards -->
+        <section class="cards">
+
+    <a href="viewproduct.html" class="card">
+        <i class="fa-solid fa-box-open"></i>
+        <h3>Total Products</h3>
+        
+    </a>
+
+    <a href="viewuser.html" class="card">
+        <i class="fa-solid fa-users"></i>
+        <h3>Total Users</h3>
+        
+    </a>
+
+    <a href="vieworders.html" class="card">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <h3>Total Orders</h3>
+        
+    </a>
+
+    <a href="salesreport.html" class="card">
+        <i class="fa-solid fa-truck"></i>
+        <h3>Total income</h3>
+        
+    </a>
+
+    <a href="report.html" class="card">
+        <i class="fa-solid fa-circle-check"></i>
+        <h3>Sales Report</h3>
+        
+    </a>
+
+    <a href="user-report.html" class="card">
+        <i class="fa-solid fa-comments"></i>
+        <h3>user report</h3>
+        
+    </a>
+
+</section>
+        <!-- Quick Actions -->
+        <section class="quick-actions">
+    <h2>Quick Actions</h2>
+    <div class="action-buttons">
+        <a href="addproduct.html" class="quick-btn">Add Product</a>
+        <a href="vieworders.html" class="quick-btn">View Orders</a>
+        <a href="viewuser.html" class="quick-btn">Manage Users</a>
+        <a href="viewfeedback.html" class="quick-btn">Check Feedback</a>
+    </div>
+</section>
+
+        <!-- Recent Activity Table -->
+        <section class="recent-section">
+            <h2>Recent Orders</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recentOrdersBody">
+    <tr>
+        <td colspan="4">Loading recent orders...</td>
+    </tr>
+</tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+</div>
+<script src="../../js/admin-panel.js"></script>
+<script src="../../js/popup.js"></script>
+</body>
+</html>

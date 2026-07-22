@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Martify</title>
+    <link rel="stylesheet" href="../css/ragister.css">
+</head>
+<body>
+
+    <div class="bg-shape shape1"></div>
+    <div class="bg-shape shape2"></div>
+    <div class="bg-shape shape3"></div>
+    <div class="bg-shape shape4"></div>
+
+    <a href="../landingpage.html" class="back-btn">
+    <span>⬅</span> Home
+</a> 
+
+    <div class="container">
+        <div class="form-box">
+            <div class="top-badge">Join Martify 🌿</div>
+
+            <h2>REGISTER NOW</h2>
+            <p class="subtitle">
+                Create your Martify account and start shopping fresh groceries
+                with a colorful and smooth experience.
+            </p>
+
+            <form onsubmit="registerUser(event)">
+                <div class="input-group">
+                    <input type="text" placeholder="Enter your name" required>
+                </div>
+
+                <div class="input-group">
+                    <input type="email" placeholder="Enter your email" required>
+                </div>
+
+                <div class="input-group">
+                    <input type="password" placeholder="Enter your password" required>
+                </div>
+
+                <div class="input-group">
+                    <input type="password" placeholder="Confirm your password" required>
+                </div>
+
+                <div class="input-group file-group">
+                    <label for="profileUpload">Upload profile image</label>
+                    <input type="file" id="profileUpload">
+                </div>
+
+                <button type="submit">Register Now</button>
+            </form>
+
+            <p class="login-text">Already have an account? <a href="login.html">Login now</a></p>
+        </div>
+    </div>
+<div id="customPopup" class="popup-overlay">
+    <div class="popup-box">
+        <span class="popup-icon">✅</span>
+        <h2 id="popupTitle">Success</h2>
+        <p id="popupMessage">Your action was completed successfully.</p>
+        <button type="button" onclick="closePopup()">OK</button>
+    </div>
+</div>
+
+<script src="../js/ragister.js"></script>
+    <script src="../../js/register.js"></script>
+</body>
+</html>

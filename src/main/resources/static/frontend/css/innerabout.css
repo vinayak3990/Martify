@@ -1,0 +1,250 @@
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* NAVBAR */
+.navbar {
+    height: 60px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 50px;
+    box-shadow: 4px 4px 17px black;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+.navbar img{
+    width: 150px;
+}
+
+.logo img {
+    height: 40px;
+    width: auto;
+    cursor: pointer;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+    margin: 0;
+    padding: 0;
+    font-size: 16px;
+}
+
+.nav-links li {
+    cursor: pointer;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.nav-links li::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    background: green;
+    bottom: -5px;
+    left: 0;
+    transition: 0.3s;
+}
+
+.nav-links li:hover::after {
+    width: 100%;
+}
+
+.nav-icons {
+    display: flex;
+    gap: 20px;
+    font-size: 18px;
+}
+
+.nav-icons .count {
+    font-size: 12px;
+    background: red;
+    color: white;
+    border-radius: 50%;
+    padding: 2px 6px;
+    vertical-align: top;
+    margin-left: 2px;
+}
+
+/* ABOUT SECTION */
+.about-section{
+    padding:60px 10%;
+    background:#f5f5f5;
+}
+
+.about-container{
+    display:flex;
+    gap:40px;
+}
+
+.about-box{
+    width:50%;
+    text-align:center;
+}
+
+.about-box img {
+    width: 100%;
+    max-width: 300px;
+    height: 220px;          /* ✅ fixed height */
+    object-fit: contain;    /* keeps full image without crop */
+    margin-bottom: 20px;
+}
+.about-box {
+    opacity: 0;
+    transform: translateY(40px);
+    animation: fadeUp 1s ease forwards;
+}
+
+/* delay for second box */
+.about-box:nth-child(2) {
+    animation-delay: 0.3s;
+}
+
+@keyframes fadeUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.about-btn {
+    background: #28a745;
+    color: white;
+    padding: 10px 25px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* hover effect */
+.about-btn:hover {
+    background: #218838;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+.about-box {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.about-box:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.about-box h2{
+    margin-bottom:10px;
+    color:#333;
+}
+
+.about-box p{
+    color:#666;
+    margin-bottom:20px;
+    line-height:1.6;
+}
+
+.about-btn{
+    background:#28a745;
+    color:#fff;
+    padding:10px 25px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.about-btn:hover{
+    background:#218838;
+}
+
+/* FOOTER */
+.footer {
+    background: #f5f5f5;
+    padding: 40px 10%;
+    margin-top: 50px;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+}
+
+/* each box */
+.footer-box h3 {
+    font-size: 18px;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+/* links */
+.footer-box a {
+    display: block;
+    margin: 8px 0;
+    color: #555;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+/* icons */
+.footer-box a i,
+.footer-box p i {
+    margin-right: 8px;
+    color: #28a745; /* green */
+}
+
+/* hover effect */
+.footer-box a:hover {
+    color: #28a745;
+    transform: translateX(5px);
+}
+
+/* contact text */
+.footer-box p {
+    margin: 8px 0;
+    font-size: 14px;
+    color: #555;
+}
+
+/* bottom */
+.footer-bottom {
+    text-align: center;
+    margin-top: 30px;
+    padding-top: 15px;
+    border-top: 1px solid #ddd;
+}
+
+.footer-bottom p {
+    font-size: 14px;
+    color: #777;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .footer-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .footer-container {
+        grid-template-columns: 1fr;
+    }
+}
+.footer-box a {
+    transition: all 0.3s ease;
+}
+
+.footer-box a:hover {
+    transform: translateX(6px);
+    color: #28a745;
+}

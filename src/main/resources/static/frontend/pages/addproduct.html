@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Product - Martify</title>
+
+    <!-- Global Admin CSS -->
+    <link rel="stylesheet" href="../css/admin-panel.css">
+
+    <!-- Add Product Page CSS -->
+    <link rel="stylesheet" href="../css/addproduct.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/popup.css">
+</head>
+<body>
+
+<div class="admin-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">
+            <h2>Martify<span>.</span></h2>
+            <p>Admin Panel</p>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="admin-panel.html"><i class="fa-solid fa-house"></i> Dashboard</a></li>
+            <li class="active"><a href="addproduct.html"><i class="fa-solid fa-box"></i> Add Product</a></li>
+            <li><a href="viewproduct.html"><i class="fa-solid fa-table-list"></i> View Products</a></li>
+            <li><a href="vieworders.html"><i class="fa-solid fa-cart-shopping"></i> Orders</a></li>
+            <li><a href="viewuser.html"><i class="fa-solid fa-users"></i> Users</a></li>
+            <li><a href="viewfeedback.html"><i class="fa-solid fa-comment"></i> Feedback</a></li>
+            <li><a href="viewcontact.html"><i class="fa-solid fa-envelope"></i> Contact Messages</a></li>
+            <li><a href="../landingpage.html"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+        </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <header class="topbar">
+            <div>
+                <h1>Add Product</h1>
+                <p>Add new grocery items to Martify 🛒</p>
+            </div>
+            <div class="admin-info">
+                <i class="fa-solid fa-user-shield"></i>
+                <span>Admin</span>
+            </div>
+        </header>
+
+        <!-- Add Product Form -->
+        <section class="form-section">
+            <div class="form-card">
+                <h2>Add New Product 🚀</h2>
+
+                <form id="productForm">
+                    <div class="form-group">
+                        <label for="name">Product Name</label>
+                        <input type="text" id="name" placeholder="Enter product name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Description</label>
+                        <textarea id="description" placeholder="Enter product description" required></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="price">Price (₹)</label>
+                            <input type="number" id="price" placeholder="Enter price" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="stock">Stock</label>
+                            <input type="number" id="stock" placeholder="Enter stock quantity" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="imgurl">Upload Image</label>
+                        <input type="text" id="imgurl" placeholder="Enter image URL" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category">Category</label>
+                        <select id="category" required>
+                            <option value="">Select Category</option>
+                            <option>Fruits & Veggies</option>
+                            <option>Grains</option>
+                            <option>Oils</option>
+                            <option>Snacks</option>
+                            <option>Cold Drinks</option>
+                            <option>Dairy Products</option>
+                            <option>Spices</option>
+                            <option>Bakery</option>
+                            <option>Sweets</option>
+                            <option>Frozen Foods</option>
+                            <option>Personal Care</option>
+                            <option>Household</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Add Product</button>
+                </form>
+
+                <p id="message"></p>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script src="../../js/addproduct.js"></script>
+<script src="../../js/popup.js"></script>
+</body>
+</html>

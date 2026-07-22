@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Your Orders - Martify</title>
+    <link rel="stylesheet" href="../css/orders.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+    <div class="order-page">
+
+        <!-- Top Navbar -->
+        <div class="top-bar">
+            <a href="../home.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Back</a>
+            <h1>Your Order Tracking</h1>
+        </div>
+
+        <!-- No Order State -->
+        <div id="noOrderBox" class="no-order-box" style="display: none;">
+            <div class="empty-animation">📦</div>
+            <h2>You didn’t order anything yet</h2>
+            <p>Looks like you have not placed any order. Start shopping fresh products from Martify 🌿</p>
+            <a href="shop.html" class="shop-btn">Shop Now</a>
+        </div>
+
+        <!-- Tracking Box -->
+        <div id="trackingBox" class="tracking-box" style="display: none;">
+
+            <div class="tracking-header">
+                <div>
+                    <h2>Order is on the way 🚀</h2>
+                    <p id="liveStatusText">Status: Order Packed</p>
+                </div>
+                <div class="timer-box">
+                    <span>Estimated Time Left</span>
+                    <h3 id="countdown">10:00</h3>
+                </div>
+            </div>
+
+            <div class="order-summary">
+                <div class="summary-card">
+                    <span>Order ID</span>
+                    <h3 id="orderIdText">#----</h3>
+                </div>
+                <div class="summary-card">
+                    <span>Total Amount</span>
+                    <h3 id="orderAmountText">₹0</h3>
+                </div>
+                <div class="summary-card">
+                    <span>Payment</span>
+                    <h3 id="paymentMethodText">-</h3>
+                </div>
+                <div class="summary-card">
+                    <span>Delivery Time</span>
+                    <h3 id="deliveryTimeText">10 min</h3>
+                </div>
+            </div>
+
+            <!-- Progress Area -->
+            <div class="progress-main">
+
+                <div class="road-wrapper">
+                    <div class="road-glow"></div>
+                    <div class="progress-line"></div>
+                    <div class="progress-fill" id="progressFill"></div>
+                    <div class="scooter" id="scooter">
+    <img src="../assets/dboy.png" alt="Delivery Boy">
+</div>
+                    <div class="milestone m1 active">
+                        <div class="dot"></div>
+                        <span>Order Packed</span>
+                    </div>
+
+                    <div class="milestone m2">
+                        <div class="dot"></div>
+                        <span>Shipped</span>
+                    </div>
+
+                    <div class="milestone m3">
+                        <div class="dot"></div>
+                        <span>Out for Delivery</span>
+                    </div>
+
+                    <div class="milestone m4">
+                        <div class="dot"></div>
+                        <span>On the Way</span>
+                    </div>
+
+                    <div class="milestone m5">
+                        <div class="dot"></div>
+                        <span>Near You</span>
+                    </div>
+                </div>
+
+                <div class="status-panel">
+                    <div class="status-badge" id="currentBadge">ORDER PACKED</div>
+                    <p id="statusMessage">
+                        Your order has been packed and is being prepared for delivery.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="delivered-box" id="deliveredBox" style="display: none;">
+                <div class="delivered-icon">✅</div>
+                <h2>Order Delivered Successfully!</h2>
+                <p>Your fresh Martify order has reached you. Enjoy your meal 🌿</p>
+                <a href="shop.html" class="shop-btn">Order Again</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const userEmail = localStorage.getItem("userEmail");
+const TRACKING_KEY = `trackingOrder_${userEmail}`;
+
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = seconds % 60;
+            return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+        }
+
+        function getStatusByProgress(progress) {
+            if (progress <= 20) {
+                return {
+                    badge: "ORDER PACKED",
+                    message: "Your order has been packed and is being prepared for delivery.",
+                    statusText: "Status: Order Packed",
+                    activeStep: 1
+                };
+            } else if (progress <= 40) {
+                return {
+                    badge: "SHIPPED",
+                    message: "Your order has been shipped from our Martify hub.",
+                    statusText: "Status: Shipped",
+                    activeStep: 2
+                };
+            } else if (progress <= 60) {
+                return {
+                    badge: "OUT FOR DELIVERY",
+                    message: "Delivery partner has picked up your order and is out for delivery.",
+                    statusText: "Status: Out for Delivery",
+                    activeStep: 3
+                };
+            } else if (progress <= 80) {
+                return {
+                    badge: "ON THE WAY",
+                    message: "Your order is on the way and moving quickly towards your location.",
+                    statusText: "Status: On the Way",
+                    activeStep: 4
+                };
+            } else {
+                return {
+                    badge: "NEAR YOU",
+                    message: "Your delivery partner is very close to your location.",
+                    statusText: "Status: Near You",
+                    activeStep: 5
+                };
+            }
+        }
+
+        function updateMilestones(activeStep) {
+            for (let i = 1; i <= 5; i++) {
+                const milestone = document.querySelector(".m" + i);
+                if (milestone) {
+                    if (i <= activeStep) {
+                        milestone.classList.add("active");
+                    } else {
+                        milestone.classList.remove("active");
+                    }
+                }
+            }
+        }
+
+        function showNoOrder() {
+            document.getElementById("noOrderBox").style.display = "flex";
+            document.getElementById("trackingBox").style.display = "none";
+        }
+
+        function showTracking() {
+            document.getElementById("noOrderBox").style.display = "none";
+            document.getElementById("trackingBox").style.display = "block";
+        }
+
+        function loadOrderTracking() {
+            const savedOrder = localStorage.getItem(TRACKING_KEY);
+
+            if (!savedOrder) {
+                showNoOrder();
+                return;
+            }
+
+            const order = JSON.parse(savedOrder);
+            showTracking();
+
+            document.getElementById("orderIdText").innerText = "#" + (order.orderId || "0001");
+            document.getElementById("orderAmountText").innerText = "₹" + (order.totalAmount || 0);
+            document.getElementById("paymentMethodText").innerText = order.paymentMethod || "COD";
+            document.getElementById("deliveryTimeText").innerText = (order.deliveryMinutes || 10) + " min";
+
+            const totalSeconds = (order.deliveryMinutes || 10) * 60;
+
+            function updateTrackingUI() {
+                const now = Date.now();
+                const elapsedSeconds = Math.floor((now - order.placedAt) / 1000);
+                let remainingSeconds = totalSeconds - elapsedSeconds;
+
+                if (remainingSeconds < 0) remainingSeconds = 0;
+
+                let progress = (elapsedSeconds / totalSeconds) * 100;
+                if (progress > 100) progress = 100;
+                if (progress < 0) progress = 0;
+
+                document.getElementById("countdown").innerText = formatTime(remainingSeconds);
+                document.getElementById("progressFill").style.width = progress + "%";
+                document.getElementById("scooter").style.left = `calc(${progress}% - 22px)`;
+
+                const statusData = getStatusByProgress(progress);
+
+                document.getElementById("currentBadge").innerText = statusData.badge;
+                document.getElementById("statusMessage").innerText = statusData.message;
+                document.getElementById("liveStatusText").innerText = statusData.statusText;
+
+                updateMilestones(statusData.activeStep);
+
+                if (progress >= 100 || remainingSeconds <= 0) {
+                    document.getElementById("countdown").innerText = "00:00";
+                    document.getElementById("progressFill").style.width = "100%";
+                    document.getElementById("scooter").style.left = "calc(100% - 22px)";
+                    document.getElementById("currentBadge").innerText = "DELIVERED";
+                    document.getElementById("statusMessage").innerText = "Your Martify order has been delivered successfully.";
+                    document.getElementById("liveStatusText").innerText = "Status: Delivered";
+                    updateMilestones(5);
+                    document.getElementById("deliveredBox").style.display = "block";
+
+                    order.delivered = true;
+localStorage.setItem(TRACKING_KEY, JSON.stringify(order));
+                }
+            }
+
+            updateTrackingUI();
+            setInterval(updateTrackingUI, 1000);
+        }
+
+        window.onload = loadOrderTracking;
+
+        /*
+        ------------------------------------------------------
+        HOW TO TEST THIS PAGE NOW
+        ------------------------------------------------------
+        Open browser console and paste this once:
+
+        localStorage.setItem("trackingOrder", JSON.stringify({
+            orderId: 1001,
+            totalAmount: 599,
+            paymentMethod: "UPI",
+            placedAt: Date.now(),
+            deliveryMinutes: Math.floor(Math.random() * 6) + 10
+        }));
+
+        Then refresh orders.html
+        ------------------------------------------------------
+        */
+    </script>
+</body>
+</html>

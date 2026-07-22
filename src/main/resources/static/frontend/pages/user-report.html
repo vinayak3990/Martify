@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Martify User Report</title>
+    <link rel="stylesheet" href="../css/user-report.css">
+</head>
+<body>
+
+<div class="report-page">
+
+    <!-- Top Bar -->
+    <div class="top-bar no-print">
+        <a href="admin-panel.html" class="back-btn">⬅ Back</a>
+
+        <div class="action-buttons">
+            <button id="weeklyBtn" class="filter-btn active-btn" onclick="loadWeeklyReport()">Weekly Report</button>
+            <button id="monthlyBtn" class="filter-btn" onclick="loadMonthlyReport()">Monthly Report</button>
+
+            <!-- 🔥 NEW BUTTON -->
+            <button class="filter-btn" onclick="loadAllUsers()">All Users</button>
+
+            <input type="date" id="fromDate" class="date-input">
+            <input type="date" id="toDate" class="date-input">
+
+            <button class="filter-btn" onclick="loadCustomReport()">Show</button>
+
+            <button class="print-btn" onclick="window.print()">🖨 Print Report</button>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <div class="report-header">
+        <h1>Martify User Report</h1>
+        <p>Detailed registered user report for weekly, monthly and custom dates</p>
+    </div>
+
+    <!-- Summary -->
+    <div class="summary-section">
+        <div class="summary-box">
+            <h3>Report Type</h3>
+            <p id="reportType">WEEKLY</p>
+        </div>
+
+        <div class="summary-box">
+            <h3>From</h3>
+            <p id="startDate">-</p>
+        </div>
+
+        <div class="summary-box">
+            <h3>To</h3>
+            <p id="endDate">-</p>
+        </div>
+
+        <div class="summary-box revenue-box">
+            <h3>Total Users</h3>
+            <p id="totalUsers">0</p>
+        </div>
+    </div>
+
+    <!-- Loader -->
+    <div class="loader-box no-print" id="loader" style="display: none;">
+        <div class="loader"></div>
+        <p>Loading report...</p>
+    </div>
+
+    <!-- Table -->
+    <div class="table-wrapper">
+        <table class="report-table">
+
+            <!-- 🔥 FIXED THEAD -->
+            <thead id="tableHead">
+            <tr>
+                <th>#</th>
+                <th>Period</th>
+                <th>Total Users</th>
+            </tr>
+            </thead>
+
+            <tbody id="reportTableBody">
+            <tr>
+                <td colspan="3" class="no-data">No report data found</td>
+            </tr>
+            </tbody>
+
+            <tfoot>
+            <tr>
+                <td colspan="2" class="subtotal-label">Total Users</td>
+                <td id="footerTotalUsers" class="subtotal-value">0</td>
+            </tr>
+            </tfoot>
+
+        </table>
+    </div>
+
+</div>
+
+<!-- Popup -->
+<div id="customPopup" class="popup-overlay">
+    <div class="popup-box">
+        <div class="popup-icon" id="popupIcon">❌</div>
+        <h3 id="popupTitle">Error</h3>
+        <p id="popupMessage">Something went wrong</p>
+        <button onclick="closePopup()">OK</button>
+    </div>
+</div>
+
+<script>
+const API_BASE = "http://localhost:8080/api/user-reports";
+
+
+// ✅ ALL USERS FUNCTION
+async function loadAllUsers() {
+    setActiveButton("");
+
+    const tableHead = document.getElementById("tableHead");
+
+    // 🔥 Change table header
+    tableHead.innerHTML = `
+        <tr>
+            <th>#</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Password</th>
+            <th>User Type</th>
+            <th>Created Date</th>
+        </tr>
+    `;
+
+    const response = await fetch(`${API_BASE}/all-users`);
+    const users = await response.json();
+
+    const tableBody = document.getElementById("reportTableBody");
+    tableBody.innerHTML = "";
+
+    document.getElementById("reportType").innerText = "ALL USERS";
+    document.getElementById("totalUsers").innerText = users.length;
+    document.getElementById("footerTotalUsers").innerText = users.length;
+
+    users.forEach((user, index) => {
+        tableBody.innerHTML += `
+            <tr>
+                <td>${index + 1}</td>
+                <td>${user.name ?? "-"}</td>
+                <td>${user.email ?? "-"}</td>
+                <td>${user.password ?? "-"}</td>
+                <td>${user.userType ?? "-"}</td>
+                <td>${formatOnlyDate(user.createdAt)}</td>
+            </tr>
+        `;
+    });
+}
+
+
+// ✅ WEEKLY
+async function loadWeeklyReport() {
+    resetTableHeader();
+    setActiveButton("weekly");
+    await fetchReport(`${API_BASE}/weekly`, "WEEKLY");
+}
+
+// ✅ MONTHLY
+async function loadMonthlyReport() {
+    resetTableHeader();
+    setActiveButton("monthly");
+    await fetchReport(`${API_BASE}/monthly`, "MONTHLY");
+}
+
+// ✅ CUSTOM
+async function loadCustomReport() {
+    resetTableHeader();
+
+    const fromDate = document.getElementById("fromDate").value;
+    const toDate = document.getElementById("toDate").value;
+
+    if (!fromDate || !toDate) {
+        showPopup("Warning", "Please select both dates", "warning");
+        return;
+    }
+
+    const url = `${API_BASE}/range?start=${fromDate}&end=${toDate}`;
+    await fetchReport(url, "CUSTOM", fromDate, toDate);
+}
+
+
+// 🔥 RESET HEADER BACK
+function resetTableHeader() {
+    const tableHead = document.getElementById("tableHead");
+
+    tableHead.innerHTML = `
+        <tr>
+            <th>#</th>
+            <th>Period</th>
+            <th>Total Users</th>
+        </tr>
+    `;
+}
+
+
+function setActiveButton(type) {
+    document.getElementById("weeklyBtn").classList.remove("active-btn");
+    document.getElementById("monthlyBtn").classList.remove("active-btn");
+
+    if (type === "weekly") {
+        document.getElementById("weeklyBtn").classList.add("active-btn");
+    } else if (type === "monthly") {
+        document.getElementById("monthlyBtn").classList.add("active-btn");
+    }
+}
+
+
+async function fetchReport(url, type, customStart = null, customEnd = null) {
+    const loader = document.getElementById("loader");
+    const tableBody = document.getElementById("reportTableBody");
+
+    loader.style.display = "flex";
+
+    try {
+        const response = await fetch(url);
+        const data = await response.json();
+
+        let totalUsers = 0;
+        tableBody.innerHTML = "";
+
+        if (!data || data.length === 0) {
+            tableBody.innerHTML = `
+                <tr>
+                    <td colspan="3" class="no-data">No users found</td>
+                </tr>
+            `;
+        } else {
+            data.forEach((item, index) => {
+                totalUsers += item.totalUsers ?? 0;
+
+                tableBody.innerHTML += `
+                    <tr>
+                        <td>${index + 1}</td>
+                        <td>${item.period}</td>
+                        <td>${item.totalUsers}</td>
+                    </tr>
+                `;
+            });
+        }
+
+        document.getElementById("reportType").innerText = type;
+        document.getElementById("totalUsers").innerText = totalUsers;
+        document.getElementById("footerTotalUsers").innerText = totalUsers;
+
+    } catch (error) {
+        showPopup("Error", error.message);
+    } finally {
+        loader.style.display = "none";
+    }
+}
+
+
+function formatOnlyDate(dateString) {
+    if (!dateString) return "-";
+    return new Date(dateString).toLocaleDateString("en-IN");
+}
+
+function showPopup(title, message) {
+    document.getElementById("popupTitle").innerText = title;
+    document.getElementById("popupMessage").innerText = message;
+    document.getElementById("customPopup").style.display = "flex";
+}
+
+function closePopup() {
+    document.getElementById("customPopup").style.display = "none";
+}
+
+window.onload = loadWeeklyReport;
+</script>
+
+</body>
+</html>

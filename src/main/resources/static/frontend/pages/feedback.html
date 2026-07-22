@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback - Martify</title>
+
+    <link rel="stylesheet" href="../css/feedback.css">
+    <link rel="stylesheet" href="../css/popup.css">
+</head>
+<body>
+
+    <!-- Background Shapes -->
+    <div class="bg-shape shape1"></div>
+    <div class="bg-shape shape2"></div>
+    <div class="bg-shape shape3"></div>
+
+    <a href="../landingpage.html" class="back-btn">
+        <span>⬅</span> Home
+    </a>  
+
+    <div class="container">
+        <div class="form-box">
+
+            <div class="top-badge">We Value Your Feedback 💚</div>
+
+            <h2>FEEDBACK</h2>
+            <p class="subtitle">
+                Help us improve your Martify experience by sharing your thoughts.
+            </p>
+
+            <form id="feedbackForm">
+                <div class="input-group">
+                    <input type="text" id="name" placeholder="Enter your name" required>
+                </div>
+
+                <div class="input-group">
+                    <input type="email" id="email" placeholder="Enter your email" required>
+                </div>
+
+                <div class="input-group">
+                    <select id="rating" required>
+                        <option value="">Select Rating</option>
+                        <option value="5">⭐ Excellent</option>
+                        <option value="4">⭐ Good</option>
+                        <option value="3">⭐ Average</option>
+                        <option value="2">⭐ Poor</option>
+                        <option value="1">⭐ Very Poor</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <textarea id="message" placeholder="Write your feedback..." rows="4" required></textarea>
+                </div>
+
+                <button type="submit">Submit Feedback</button>
+            </form>
+
+            <p class="thanks">Thank you for helping us improve 🙌</p>
+
+        </div>
+    </div>
+
+    <script src="../../js/feedback.js"></script>
+    <script src="../../js/popup.js"></script>
+</body>
+</html>

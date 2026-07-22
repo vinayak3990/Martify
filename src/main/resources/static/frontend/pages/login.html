@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Martify</title>
+
+    <link rel="stylesheet" href="../css/login.css">
+</head>
+<body>
+
+    <div class="bg-shape shape1"></div>
+    <div class="bg-shape shape2"></div>
+    <div class="bg-shape shape3"></div>
+    <div class="bg-shape shape4"></div>
+
+    <a href="../landingpage.html" class="back-btn">
+    <span>⬅</span> Home
+</a> 
+
+    <div class="container">
+        <div class="form-box">
+            <div class="top-badge">Welcome Back 🌿</div>
+
+            <h2>LOGIN NOW</h2>
+            <p class="subtitle">Access your Martify account and continue your fresh shopping journey.</p>
+
+            <form onsubmit="login(event)">
+                <div class="input-group">
+                    <input type="email" id="email" placeholder="Enter your email" required>
+                </div>
+
+                <div class="input-group">
+                    <input type="password" id="password" placeholder="Enter your password" required>
+                </div>
+
+                <button type="submit">Login Now</button>
+            </form>
+
+            <p class="register-text">Don’t have an account? <a href="ragister.html">Register now</a></p>
+        </div>
+    </div>
+<div id="customPopup" class="popup-overlay">
+    <div class="popup-box">
+        <span class="popup-icon">✅</span>
+        <h2 id="popupTitle">Success</h2>
+        <p id="popupMessage">Your action was completed successfully.</p>
+        <button onclick="closePopup()">OK</button>
+    </div>
+</div>
+    <script src="../../js/login.js"></script>
+</body>
+</html>
